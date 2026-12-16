@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Supabase 회원 관리",
-  description: "1일과제 회원가입, 목록, 수정, 삭제",
+  title: "KANT Blog2",
+  description: "Next.js 블로그 실습",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
