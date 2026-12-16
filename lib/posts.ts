@@ -1,18 +1,27 @@
-export type Post = {
-  id: number;
-  title: string;
-  content: string;
-};
+import { connection } from "next/server";
+import { pool } from "@/lib/db";
+import type { Post } from "@/lib/types";
 
-const posts: Post[] = [
-  { id: 1, title: "첫 번째 글", content: "Next.js 학습을 시작합니다." },
-  { id: 2, title: "두 번째 글", content: "동적 라우팅을 배웠습니다." },
-];
+const MAX_INTEGER = 2147483647;
 
-export async function getPosts() {
-  return posts;
+export function isValidPostId(id: number): boolean {
+  return Number.isInteger(id) && id >= 1 && id <= MAX_INTEGER;
 }
 
-export async function getPost(id: number) {
-  return posts.find((post) => post.id === id);
+export async function getPosts(): Promise<Post[]> {
+  await connection();
+  const result = await pool.query<Post>(
+    "SELECT id, title, content FROM public.posts ORDER BY id DESC",
+  );
+  return result.rows;
+}
+
+export async function getPost(id: number): Promise<Post | undefined> {
+  if (!isValidPostId(id)) return undefined;
+  await connection();
+  const result = await pool.query<Post>(
+    "SELECT id, title, content FROM public.posts WHERE id = $1",
+    [id],
+  );
+  return result.rows[0];
 }
