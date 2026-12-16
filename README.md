@@ -4,25 +4,71 @@
 
 ## 구현한 기능 체크
 
-### F1
+### F1 회원 목록 /members
 
-### F2
+Server Component에서 회원 목록을 SELECT로 조회
+[ ] 최신 가입 순(id 내림차순)으로 번호, 이메일, 이름, 가입일 표시
+[ ] 회원이 없으면 '가입한 회원이 없습니다' 표시
+[ ] password는 SELECT하지 않고 화면에도 표시하지 않음
+[ ] 상단에 회원가입 링크, 각 행에 수정 링크(/members/번호/edit)
 
-### F3
+### F2 회원가입 /members/new
 
-### F4
+Server Action으로 입력값을 검증하고 INSERT
+[ ] 입력: 이메일, 이름, 비밀번호, 비밀번호 확인
+[ ] 빈 값과 비밀번호 확인 불일치를 서버에서 검사하고 메시지 표시
+[ ] 이미 가입된 이메일이면 중복 메시지 표시
+[ ] 성공하면 revalidatePath 후 /members로 이동
+
+### F3 회원 수정 /members/[id]/edit
+
+기존 값을 채운 폼으로 이메일과 이름을 UPDATE합니다
+[ ] 기존 이메일, 이름이 입력된 상태로 표시(비밀번호 입력란 없음)
+[ ] 없는 번호나 잘못된 번호(/members/abc/edit)는 not-found 화면
+[ ] 다른 회원이 쓰는 이메일로 바꾸면 중복 메시지 표시
+[ ] 성공하면 /members로 이동해 변경 내용 확인
+
+### F4 회원 삭제
+
+수정 화면의 삭제 버튼으로 회원을 DELETE합니다
+[ ] 삭제 폼은 별도 Client Components로 분리 (11장 DeletePostForm 참고)
+[ ] 처리 중에는 버튼 비활성화, 삭제중..표시
+[ ] 성공하면 /members로 이동, 목록에서 사라짐
+[ ] 삭제한 회원의 수정 주소를 다시 열면 not-found화면
 
 ## 도전과제
 
 ### 비밀번호 변경
 
+현재 비밀번호를 확인한 뒤 새 비밀번호로 바꿉니다
+[ ] 현재 비밀번호를 SELECT로 읽어 입력값과 비교
+[ ] 일치하면 새 비밀번호로 UPDATE
+[ ] 수정 화면에 별도 폼으로 추가
+
 ### 회원 수 표시
+
+목록 상단에 전체회원 N명을 표시합니다
+[ ] SELECT COUNT(\*)::int AS count FROM public.members
+[ ] COUNT 결과는 bigint라 pg문자열로 돌려주므로 ::int로 변환
 
 ### 이름, 이메일 검색
 
+/members?q=홍 처럼 검색어로 목록을 거릅니다
+[ ] 페이지 props의 searchParams도 await로 읽음
+[ ] WHERE name ILIKE $1 OR email ILIKE #1
+[ ] 값은 `%${q}%`로 만들어 배열로 전달
+
 ### 삭제 전 확인
 
+실수로 삭제하지 않도록 확인 창을 띄웁니다
+[ ] form의 onSubmit에서 confirm()
+[ ] 취소하면 event.preventDefault()로 제출 중단
+
 ### 검증 실패 시 입력값 유지
+
+메시지와 함께 입력한 값이 남도록 만듭니다
+[ ] 서버 함수가 메시지와 입력값을 객체로 반환
+[ ] input의 defaultValue에 반환된 값 연결
 
 ## 어려웠던 점과 해결 방법
 
