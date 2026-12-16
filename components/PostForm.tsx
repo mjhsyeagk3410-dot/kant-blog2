@@ -7,7 +7,7 @@ type PostFormProps = {
 };
 
 export default function PostForm({ action }: PostFormProps) {
-  const [state, formAction] = useActionState(action, "");
+  const [state, formAction, pending] = useActionState(action, "");
 
   return (
     <form action={formAction}>
@@ -19,7 +19,9 @@ export default function PostForm({ action }: PostFormProps) {
         내용
         <textarea name="content" required />
       </label>
-      <button type="submit">저장</button>
+      <button type="submit" disabled={pending}>
+        {pending ? "처리 중..." : "저장"}
+      </button>
       <p role="status">{state}</p>
     </form>
   );
