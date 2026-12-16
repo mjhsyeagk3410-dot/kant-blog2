@@ -55,3 +55,25 @@ export async function updatePost(
   revalidatePath(`/posts/${id}`);
   redirect(`/posts/${id}`);
 }
+
+export async function deletePost(
+  _prev: string,
+  formData: FormData,
+): Promise<string> {
+  const id = Number(formData.get("id"));
+  if (!isValidPostId(id)) {
+    return "잘못된 글 번호입니다.";
+  }
+  try {
+    const result = await pool.query("DELETE FROM public.posts WHERE id = $1", [
+      id,
+    ]);
+    if (result.rowCount === 0) return "삭제할 글이 없습니다.";
+  } catch (error) {
+    console.error(error);
+    return "글 삭제에 실패했습니다.";
+  }
+  revalidatePath("/posts");
+  revalidatePath(`/posts/${id}`);
+  redirect("/posts");
+}
