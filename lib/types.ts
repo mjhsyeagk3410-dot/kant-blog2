@@ -3,3 +3,5 @@ export type Post = {
   title: string;
   content: string;
 };
+
+// TODO: 수정, Member 타입 추가
