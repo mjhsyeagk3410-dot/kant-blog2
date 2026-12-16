@@ -3,8 +3,8 @@ import "./globals.css";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "KANT Blog2",
-  description: "Next.js 블로그 실습",
+  title: process.env.BLOG_NAME || "KANT Blog2",
+  description: "Next.js로 만드는 첫 블로그",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -16,9 +16,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {" / "}
           <Link href="/posts">글 목록</Link>
           {" / "}
-          <Link href="/about">소개</Link>
-          {" / "}
           <Link href="/posts/new">글 작성</Link>
+          {" / "}
+          <Link href="/about">소개</Link>
           {" / "}
         </nav>
         <main>{children}</main>
