@@ -4,6 +4,7 @@ import { getPost } from "@/lib/posts";
 
 export default async function PostPage({ params }: PageProps<"/posts/[id]">) {
   const { id } = await params;
+
   const post = await getPost(Number(id));
   if (!post) notFound();
 
