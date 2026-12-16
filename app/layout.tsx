@@ -18,6 +18,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {" / "}
           <Link href="/about">소개</Link>
           {" / "}
+          <Link href="/posts/new">글 작성</Link>
+          {" / "}
         </nav>
         <main>{children}</main>
       </body>
