@@ -1,16 +1,18 @@
+import { getPosts } from "@/lib/posts";
 import Link from "next/link";
 
-export default function PostPage() {
+export default async function PostPage() {
+  const posts = await getPosts();
   return (
     <>
       <h1>글 목록</h1>
+      {posts.length === 0 && <p>게시글이 없습니다.</p>}
       <ul>
-        <li>
-          <Link href="/posts/1">첫 번째 글</Link>
-        </li>
-        <li>
-          <Link href="/posts/2">두 번째 글</Link>
-        </li>
+        {posts.map((post) => (
+          <li key={post.id}>
+            <Link href={`/posts/${post.id}`}>{post.title}</Link>
+          </li>
+        ))}
       </ul>
     </>
   );
