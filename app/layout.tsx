@@ -12,6 +12,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="ko">
       <body>
         <nav>
+        {/* TODO: 회원 링크 추가 */}
           <Link href="/">홈</Link>
           {" / "}
           <Link href="/posts">글 목록</Link>
